@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SocialTree | Link Profile</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- ✅ Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+  <link rel="manifest" href="/manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+
+
+</head>
+<body>
+
+  <!-- ✅ Top Navigation -->
+  <header class="top-bar">
+    <div class="logo">🌿FNB SocialTree</div>
+    <div class="menu">
+      <button onclick="toggleMenu()">☰</button>
+      <div id="menuItems" class="dropdown">
+        <button id="signInBtn" onclick="signIn()">Sign In</button>
+        <button id="signOutBtn" onclick="signOut()" style="display:none">Sign Out</button>
+        <button id="theme-toggle">Toggle Theme</button>
+      </div>
+    </div>
+
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#00ffbb" />
+
+  </header>
+
+  <!-- ✅ Main Content -->
+  <main>
+    <section class="profile">
+      <img id="profile-img" src="" class="avatar" alt="Profile Picture" />
+      <input type="file" id="upload-img" />
+      <input type="text" id="set-name" placeholder="Your Name" />
+      <h2 id="username">Unnamed</h2>
+      <button onclick="saveProfile()">Save Profile</button>
+    </section>
+
+    <section class="add-link">
+      <input type="text" id="platform" placeholder="Platform (e.g. Facebook)" />
+      <input type="text" id="link" placeholder="Profile Link" />
+      <button onclick="addLink()">Add Link</button>
+    </section>
+
+    <section class="links"></section>
+    <p id="share-link"></p>
+
+    <!-- ✅ Contact Section -->
+    <!-- ✅ Contact Section -->
+<section id="contact" class="contact-section">
+  <h2>Contact Me</h2>
+  <p>If you need help or have any questions, feel free to send me a message. I’ll respond as soon as possible!</p>
+
+  <form id="contact-form" class="contact-form">
+    <input type="text" name="name" placeholder="Your Name" required />
+    <input type="email" name="email" placeholder="Your Email" required />
+    <textarea name="message" placeholder="Write your message here..." rows="5" required></textarea>
+
+    <button type="submit">📨 Send Message</button>
+
+    <div id="loading-spinner" class="spinner" style="display: none;">
+      ⏳ Sending message...
+    </div>
+
+    <div id="form-success" class="success-message" style="display: none;">
+      🎉 Your message was sent successfully!
+    </div>
+  </form>
+</section>
+
+  </main>
+
+  <!-- ✅ Social Icons -->
+  <section class="find-me">
+    <h2>FIND ME ON</h2>
+    <div class="social-icons">
+      <a href="https://www.youtube.com/c/FNBTube2019" target="_blank"><img src="icons/youtube.png" alt="YouTube"></a>
+      <a href="https://www.tiktok.com/@firaol81?is_from_webapp=1&sender_device=pc" target="_blank"><img src="icons/tiktok.png" alt="TikTok"></a>
+      <a href="https://www.facebook.com/Firaol81" target="_blank"><img src="icons/facebook.png" alt="Facebook"></a>
+      <a href="https://www.instagram.com/firaol_81/?igsh=dGUwZ2ozbjkzNG15&utm_source=qr#" target="_blank"><img src="icons/instagram.png" alt="Instagram"></a>
+      <a href="https://t.me/FNBStudio" target="_blank"><img src="icons/telegram.png" alt="Telegram"></a>
+    </div>
+  </section>
+
+  <!-- ✅ Footer -->
+  <footer>
+    <p>Built with ❤️ by Firaol | © 2025</p>
+  </footer>
+
+  <!-- ✅ Main App Logic -->
+  <script src="main.js"></script>
+
+  <!-- ✅ EmailJS v3 (Non-Module, no import issues) -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    (function() {
+      emailjs.init("4TMJwV-kU1qds82GF");
+    })();
+  </script>
+
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/service-worker.js", { scope: "/" })
+        .catch(console.error);
+    });
+  }
+</script>
+
+
+</body>
+</html>
