@@ -20,26 +20,51 @@ window.toggleMenu = function () {
   document.getElementById("menuItems").classList.toggle("show");
 };
 
-// ✅ Sign In
 window.signIn = function () {
   if (auth.currentUser) {
     alert("Already signed in as " + auth.currentUser.displayName);
     return;
   }
-  auth.signInWithPopup(provider)
-    .then(result => {
-      currentUser = result.user;
-      loadUserData(currentUser.uid);
-      document.getElementById("signInBtn").style.display = "none";
-      document.getElementById("signOutBtn").style.display = "block";
-      const shareURL = `${window.location.origin}/?uid=${currentUser.uid}`;
-      document.getElementById("share-link").innerText = "Your Share Link: " + shareURL;
-      alert("Signed in as " + currentUser.displayName);
-    })
-    .catch(err => {
-      console.error(err);
-      alert("Sign-in failed: " + err.message);
-    });
+
+  // Detect if mobile
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  if (isMobile) {
+    // Mobile: use redirect
+    auth.signInWithRedirect(provider);
+    auth.getRedirectResult()
+      .then(result => {
+        if (result.user) {
+          currentUser = result.user;
+          loadUserData(currentUser.uid);
+          document.getElementById("signInBtn").style.display = "none";
+          document.getElementById("signOutBtn").style.display = "block";
+          const shareURL = `${window.location.origin}/?uid=${currentUser.uid}`;
+          document.getElementById("share-link").innerText = "Your Share Link: " + shareURL;
+          alert("Signed in as " + currentUser.displayName);
+        }
+      })
+      .catch(err => {
+        console.error(err);
+        alert("Sign-in failed: " + err.message);
+      });
+  } else {
+    // Desktop: use popup
+    auth.signInWithPopup(provider)
+      .then(result => {
+        currentUser = result.user;
+        loadUserData(currentUser.uid);
+        document.getElementById("signInBtn").style.display = "none";
+        document.getElementById("signOutBtn").style.display = "block";
+        const shareURL = `${window.location.origin}/?uid=${currentUser.uid}`;
+        document.getElementById("share-link").innerText = "Your Share Link: " + shareURL;
+        alert("Signed in as " + currentUser.displayName);
+      })
+      .catch(err => {
+        console.error(err);
+        alert("Sign-in failed: " + err.message);
+      });
+  }
 };
 
 // ✅ Sign Out
@@ -245,5 +270,3 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
-
-
